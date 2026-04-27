@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es" style="background:#f5f2ee">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORMA — Tienda de Ropa</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container-fluid px-0">
+    <a class="brand ms-0" href="#">FORMA</a>
+    <button class="navbar-toggler border-0 shadow-none" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span style="font-size:1.4rem">☰</span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#catalogo">Colección</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categorias">Categorías</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ofertas">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Nosotros</a></li>
+      </ul>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="nav-icon-btn" onclick="toggleSearch()" title="Buscar">🔍</button>
+      <button class="nav-icon-btn" onclick="toggleCart()" title="Carrito">
+        🛍
+        <span class="cart-dot" id="cartCount" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Nueva Colección 2025</div>
+    <h1 class="hero-title">
+      VISTE<br>TU <em>esencia</em>
+    </h1>
+    <p class="hero-sub">Prendas pensadas para quienes se mueven con intención. Calidad, forma y carácter en cada detalle.</p>
+    <div class="d-flex gap-3 flex-wrap">
+      <a href="#catalogo" class="btn-primary-custom">Ver Colección</a>
+      <a href="#categorias" class="btn-outline-custom">Categorías</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-block">
+      <span class="hero-mannequin">👗</span>
+      <div class="hero-badge">NEW<br>DROP<br>2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>NUEVA TEMPORADA</span><span>·</span>
+    <span>ENVÍO GRATIS +$30.000</span><span>·</span>
+    <span>30 DÍAS DE DEVOLUCIÓN</span><span>·</span>
+    <span>MATERIALES SUSTENTABLES</span><span>·</span>
+    <span>NUEVA TEMPORADA</span><span>·</span>
+    <span>ENVÍO GRATIS +$30.000</span><span>·</span>
+    <span>30 DÍAS DE DEVOLUCIÓN</span><span>·</span>
+    <span>MATERIALES SUSTENTABLES</span><span>·</span>
+    <span>NUEVA TEMPORADA</span><span>·</span>
+    <span>ENVÍO GRATIS +$30.000</span><span>·</span>
+    <span>30 DÍAS DE DEVOLUCIÓN</span><span>·</span>
+    <span>MATERIALES SUSTENTABLES</span><span>·</span>
+  </div>
+</div>
+
+<!-- ══ CATEGORÍAS ══ -->
+<section class="py-5" id="categorias">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="d-flex align-items-end justify-content-between mb-4">
+      <div>
+        <div class="section-label mb-1">Explorar por</div>
+        <h2 class="section-heading">Cate<em>gorías</em></h2>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3">
+        <div class="cat-card" onclick="filterByTag('mujer')" style="height:320px">
+          <span class="cat-emoji">👚</span>
+          <div class="cat-label">
+            <div class="cat-label-name">Mujer</div>
+            <div class="cat-label-count">18 productos <span class="cat-arrow">→</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="cat-card" onclick="filterByTag('hombre')" style="height:320px">
+          <span class="cat-emoji">👕</span>
+          <div class="cat-label">
+            <div class="cat-label-name">Hombre</div>
+            <div class="cat-label-count">22 productos <span class="cat-arrow">→</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="cat-card" onclick="filterByTag('accesorios')" style="height:320px">
+          <span class="cat-emoji">👜</span>
+          <div class="cat-label">
+            <div class="cat-label-name">Accesorios</div>
+            <div class="cat-label-count">14 productos <span class="cat-arrow">→</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="cat-card" onclick="filterByTag('calzado')" style="height:320px">
+          <span class="cat-emoji">👟</span>
+          <div class="cat-label">
+            <div class="cat-label-name">Calzado</div>
+            <div class="cat-label-count">10 productos <span class="cat-arrow">→</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATÁLOGO ══ -->
+<section class="py-5 bg-white" id="catalogo">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-3">
+      <div>
+        <div class="section-label mb-1">Lo más nuevo</div>
+        <h2 class="section-heading">Colec<em>ción</em></h2>
+      </div>
+      <!-- Filtros -->
+      <div class="d-flex gap-2 flex-wrap" id="filterBar">
+        <button class="filter-pill active" onclick="setFilter('todos', this)">Todos</button>
+        <button class="filter-pill" onclick="setFilter('mujer', this)">Mujer</button>
+        <button class="filter-pill" onclick="setFilter('hombre', this)">Hombre</button>
+        <button class="filter-pill" onclick="setFilter('accesorios', this)">Accesorios</button>
+        <button class="filter-pill" onclick="setFilter('calzado', this)">Calzado</button>
+        <button class="filter-pill" onclick="setFilter('oferta', this)">🔥 Oferta</button>
+      </div>
+    </div>
+    <!-- Grilla (generada por JS) -->
+    <div class="row g-3" id="productGrid"></div>
+    <p id="noResults" class="text-center py-5"
+      style="color:var(--muted);display:none;letter-spacing:2px;font-size:.85rem;">
+      NO SE ENCONTRARON PRODUCTOS
+    </p>
+  </div>
+</section>
+
+<!-- ══ PROMO BAND ══ -->
+<section class="promo-band" id="ofertas">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="section-label mb-2" style="color:rgba(255,255,255,.4)">Oferta especial</div>
+        <div class="promo-number">−40%</div>
+        <div class="promo-text">En toda la temporada anterior</div>
+        <p class="promo-sub mt-3">Stocks limitados. Renovamos colección y queremos que te lleves lo mejor a precio increíble.</p>
+        <button class="btn-primary-custom mt-4"
+          onclick="setFilter('oferta', null); document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+          Ver Ofertas
+        </button>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-4 text-center">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1">500+</div>
+            <div style="font-size:.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase">Productos</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1">12K</div>
+            <div style="font-size:.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase">Clientes</div>
+          </div>
+          <div class="col-4 text-center">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1">4.9★</div>
+            <div style="font-size:.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase">Valoración</div>
+          </div>
+        </div>
+        <!-- Newsletter -->
+        <div class="mt-4 p-4" style="border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)">
+          <div style="font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.8rem">
+            Newsletter — 10% off en tu primer compra
+          </div>
+          <div class="d-flex gap-2">
+            <input type="email" placeholder="tu@email.com"
+              style="flex:1;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#fff;padding:.5rem 0;outline:none;font-size:.85rem;"/>
+            <button class="btn-primary-custom" style="padding:.5rem 1.2rem;white-space:nowrap"
+              onclick="subscribeNewsletter()">Suscribirse</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">FORMA</div>
+        <div class="footer-tagline">Viste tu esencia.</div>
+        <p style="font-size:.82rem;margin-top:1rem;max-width:260px;line-height:1.7">
+          Ropa de calidad diseñada para quienes valoran la forma tanto como el fondo.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <button class="social-btn">𝕏</button>
+          <button class="social-btn">📸</button>
+          <button class="social-btn">📘</button>
+          <button class="social-btn">▶</button>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Tienda</div>
+        <a href="#" class="footer-link">Novedades</a>
+        <a href="#" class="footer-link">Mujer</a>
+        <a href="#" class="footer-link">Hombre</a>
+        <a href="#" class="footer-link">Accesorios</a>
+        <a href="#" class="footer-link">Calzado</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Ayuda</div>
+        <a href="#" class="footer-link">Envíos</a>
+        <a href="#" class="footer-link">Devoluciones</a>
+        <a href="#" class="footer-link">Tallas</a>
+        <a href="#" class="footer-link">Contacto</a>
+        <a href="#" class="footer-link">FAQ</a>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Sobre FORMA</div>
+        <p style="font-size:.82rem;line-height:1.7;max-width:280px">
+          Proyecto universitario de desarrollo web. Tienda de ropa de ejemplo con HTML, Bootstrap y JavaScript vanilla.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2025 FORMA — Todos los derechos reservados</span>
+      <span>Proyecto Universitario · Desarrollo Web</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ TOAST ══ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ══ BUSCADOR (overlay) ══ -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input class="search-input" id="searchInput" type="text"
+      placeholder="BUSCAR PRODUCTO..." oninput="handleSearch()"/>
+    <button class="search-close" onclick="toggleSearch()">✕</button>
+    <div class="search-hint">Presioná ESC para cerrar</div>
+  </div>
+</div>
+
+<!-- ══ CARRITO (overlay + panel lateral) ══ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Tu Carrito</span>
+    <button class="drawer-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-footer" id="cartFooter" style="display:none">
+    <div class="subtotal-row">
+      <span class="subtotal-label">Subtotal</span>
+      <span class="subtotal-price" id="subtotalPrice">$0</span>
+    </div>
+    <div style="font-size:.72rem;color:var(--muted)">Envío calculado al finalizar la compra</div>
+    <button class="checkout-btn" onclick="checkout()">Finalizar Compra →</button>
+  </div>
+</div>
+
+<!-- ══ MODAL DETALLE DE PRODUCTO ══ -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="modal-product-img" id="modalImg"></div>
+          </div>
+          <div class="col-md-7" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+            <div>
+              <div class="product-brand" id="modalBrand"></div>
+              <div id="modalName"
+                style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--carbon)"></div>
+              <div class="d-flex align-items-center gap-2 mt-1" id="modalPriceBlock"></div>
+            </div>
+            <p style="font-size:.88rem;color:var(--muted);line-height:1.7" id="modalDesc"></p>
+            <div>
+              <div style="font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Talle</div>
+              <div class="d-flex gap-2 flex-wrap" id="modalSizes"></div>
+            </div>
+            <div>
+              <div style="font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">Color</div>
+              <div class="d-flex gap-2" id="modalColors"></div>
+            </div>
+            <button class="modal-add-btn" id="modalAddBtn">Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (antes de app.js) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Lógica propia -->
+<script src="app.js"></script>
+
+</body>
+</html>
